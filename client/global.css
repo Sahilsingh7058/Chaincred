@@ -12,23 +12,23 @@
    * A different format will require also updating the theme in tailwind.config.ts.
   */
   :root {
-    --background: 230 25% 6%;
-    --foreground: 210 40% 98%;
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
 
-    --card: 228 24% 10%;
-    --card-foreground: 210 40% 98%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
 
-    --popover: 228 24% 10%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
 
-    --primary: 160 84% 45%;
+    --primary: 160 84% 39%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 270 90% 65%;
-    --secondary-foreground: 0 0% 10%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
 
-    --muted: 230 24% 16%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
 
     --accent: 192 90% 48%;
     --accent-foreground: 0 0% 10%;
@@ -36,20 +36,20 @@
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 228 18% 22%;
-    --input: 228 18% 22%;
-    --ring: 160 84% 45%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 160 84% 39%;
 
     --radius: 0.85rem;
 
-    --sidebar-background: 230 25% 6%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 160 84% 45%;
-    --sidebar-primary-foreground: 0 0% 10%;
-    --sidebar-accent: 270 90% 65%;
-    --sidebar-accent-foreground: 0 0% 10%;
-    --sidebar-border: 228 18% 22%;
-    --sidebar-ring: 160 84% 45%;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 160 84% 39%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 160 84% 39%;
   }
 
   .dark {
@@ -101,6 +101,18 @@
   .glow-border {
     box-shadow: 0 0 0 1px hsl(var(--border)), 0 0 40px hsl(160 84% 45% / 0.15), 0 0 80px hsl(270 90% 65% / 0.12);
   }
+
+  /* Floating nebula orbs */
+  @keyframes orb-1 { from { transform: translate(0,0) scale(1);} to { transform: translate(60px,-40px) scale(1.08);} }
+  @keyframes orb-2 { from { transform: translate(0,0) scale(1);} to { transform: translate(-50px,40px) scale(1.06);} }
+  @keyframes orb-3 { from { transform: translate(0,0) scale(1);} to { transform: translate(30px,50px) scale(1.05);} }
+  .orb { position: absolute; border-radius: 9999px; filter: blur(60px); mix-blend-mode: screen; pointer-events: none; opacity: .35; }
+  .orb-emerald { width: 460px; height: 460px; background: radial-gradient(circle at 30% 30%, hsl(160 84% 45% / .6), transparent 65%); }
+  .orb-cyan { width: 380px; height: 380px; background: radial-gradient(circle at 70% 40%, hsl(192 90% 48% / .55), transparent 60%); }
+  .orb-lilac { width: 320px; height: 320px; background: radial-gradient(circle at 50% 50%, hsl(270 90% 65% / .5), transparent 60%); }
+  .orb-1 { animation: orb-1 18s ease-in-out infinite alternate; }
+  .orb-2 { animation: orb-2 22s ease-in-out infinite alternate; }
+  .orb-3 { animation: orb-3 26s ease-in-out infinite alternate; }
 }
 
 @layer base {

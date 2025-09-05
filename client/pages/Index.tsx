@@ -12,13 +12,18 @@ import {
   Timer,
   Rocket,
 } from "lucide-react";
+import Starfield from "@/components/effects/Starfield";
 
 export default function Index() {
   return (
     <>
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 aurora-gradient animate-aurora opacity-70" />
+        <Starfield />
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 aurora-gradient animate-aurora opacity-60" />
+        <span aria-hidden className="orb orb-emerald orb-1 -top-24 -right-20" />
+        <span aria-hidden className="orb orb-cyan orb-2 -bottom-24 -left-16" />
+        <span aria-hidden className="orb orb-lilac orb-3 top-1/3 left-1/2" />
         <div className="container mx-auto py-24 md:py-28">
           <div className="grid gap-10 md:grid-cols-2 md:items-center">
             <div>
@@ -27,10 +32,10 @@ export default function Index() {
                 End‑to‑end trust for supply chains
               </div>
               <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight">
-                Privacy‑preserving, verifiable, and sustainable supply chains
+                Trust your supply chain
               </h1>
               <p className="mt-5 text-lg text-muted-foreground max-w-xl">
-                ChainCred uses blockchain, DIDs, and zero‑knowledge proofs to verify identities and compliance, track goods in real‑time, and tokenize carbon credits to help you achieve ESG goals.
+                ZK identity, live tracking, and carbon credits — on chain.
               </p>
               <div className="mt-8 flex flex-col sm:flex-row gap-3">
                 <a href="#how-it-works">
@@ -48,7 +53,7 @@ export default function Index() {
               </div>
             </div>
             <div className="md:pl-8">
-              <Card className="shadow-lg border-0 glow-border bg-gradient-to-br from-background/80 to-background/40 backdrop-blur relative">
+              <Card className="shadow-lg border border-black/20 dark:border-border dark:glow-border bg-gradient-to-br from-background/90 to-background backdrop-blur relative">
                 <CardHeader className="pb-3">
                   <CardTitle className="text-xl">Shipment ACME‑9284</CardTitle>
                   <p className="text-sm text-muted-foreground">Origin verified via DID + ZKP. Tamper‑evident route tracking active.</p>
@@ -59,7 +64,7 @@ export default function Index() {
                     <InfoPill icon={<ShieldCheck className="h-4 w-4 text-cyan-600" />} label="Compliance" />
                     <InfoPill icon={<Lock className="h-4 w-4 text-emerald-600" />} label="ZK Proof" />
                   </div>
-                  <div className="rounded-xl border p-4 bg-background">
+                  <div className="rounded-xl border border-black/10 dark:border-border p-4 bg-background">
                     <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
                       <MapPin className="h-4 w-4" /> Last seen: Shenzhen, CN → Singapore
                     </div>
@@ -71,7 +76,7 @@ export default function Index() {
                       <span className="inline-flex items-center gap-1"><Leaf className="h-3 w-3" /> CO₂ 0.42 t (offset 100%)</span>
                     </div>
                   </div>
-                  <div className="rounded-xl border p-4 bg-background">
+                  <div className="rounded-xl border border-black/10 dark:border-border p-4 bg-background">
                     <div className="flex items-center justify-between text-sm">
                       <span className="font-medium">Smart contract automations</span>
                       <span className="text-emerald-600 inline-flex items-center gap-1"><Zap className="h-4 w-4" /> Active</span>
@@ -83,7 +88,7 @@ export default function Index() {
                     </ul>
                   </div>
                 </CardContent>
-                <div aria-hidden className="pointer-events-none absolute -inset-1 rounded-[14px] bg-gradient-to-r from-emerald-500/20 via-cyan-500/20 to-transparent blur-xl" />
+                <div aria-hidden className="hidden dark:block pointer-events-none absolute -inset-1 rounded-[14px] bg-gradient-to-r from-emerald-500/20 via-cyan-500/20 to-transparent blur-xl" />
               </Card>
             </div>
           </div>
@@ -92,33 +97,33 @@ export default function Index() {
 
       {/* Outcomes */}
       <section id="outcomes" className="container mx-auto py-20 md:py-24">
-        <div className="mb-10 md:mb-14 max-w-2xl">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Expected outcomes</h2>
-          <p className="mt-3 text-muted-foreground">What you achieve with ChainCred across your supply chain.</p>
+        <div className="mb-10 md:mb-6 max-w-2xl">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Outcomes</h2>
+          <p className="mt-2 text-muted-foreground">Results you can verify.</p>
         </div>
         <div className="grid gap-6 md:gap-8 md:grid-cols-3">
-          <FeatureCard icon={<ShieldCheck className="h-6 w-6" />} title="End‑to‑end transparency" desc="All product movements immutably recorded on blockchain, providing a tamper‑proof history for all stakeholders." />
-          <FeatureCard icon={<Fingerprint className="h-6 w-6" />} title="Privacy‑preserving identity" desc="DIDs + ZKPs let participants verify credentials without revealing sensitive data." />
-          <FeatureCard icon={<MapPin className="h-6 w-6" />} title="Real‑time tracking" desc="IoT GPS/GSM streams status and environment for live visibility and alerts." />
-          <FeatureCard icon={<Leaf className="h-6 w-6" />} title="Carbon tokenization" desc="Per‑shipment emissions calculated, logged, and converted into blockchain tokens for ESG." />
-          <FeatureCard icon={<Zap className="h-6 w-6" />} title="Smart contract automation" desc="Onboarding, transfers, emission recording and minting executed automatically." />
-          <FeatureCard icon={<FileCheck2 className="h-6 w-6" />} title="Trust & verification" desc="Auditors, regulators, and customers verify product legitimacy directly on‑chain." />
+          <FeatureCard icon={<ShieldCheck className="h-6 w-6" />} title="End‑to‑end transparency" desc="Immutable product history." />
+          <FeatureCard icon={<Fingerprint className="h-6 w-6" />} title="Private identity" desc="ZK proof‑based checks." />
+          <FeatureCard icon={<MapPin className="h-6 w-6" />} title="Live tracking" desc="IoT GPS/GSM status." />
+          <FeatureCard icon={<Leaf className="h-6 w-6" />} title="CO₂ tokens" desc="Per‑shipment credits." />
+          <FeatureCard icon={<Zap className="h-6 w-6" />} title="Automation" desc="Smart‑contract flows." />
+          <FeatureCard icon={<FileCheck2 className="h-6 w-6" />} title="Verification" desc="Public audit trail." />
         </div>
       </section>
 
       {/* Features */}
       <section id="features" className="container mx-auto py-20 md:py-24">
-        <div className="mb-10 md:mb-14 max-w-2xl">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Everything supply chains need to be trusted</h2>
-          <p className="mt-3 text-muted-foreground">Designed for manufacturers, distributors, retailers, and consumers who demand verifiable transparency without compromising privacy.</p>
+        <div className="mb-10 md:mb-6 max-w-2xl">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Platform</h2>
+          <p className="mt-2 text-muted-foreground">Built for trust, privacy, and speed.</p>
         </div>
         <div className="grid gap-6 md:gap-8 md:grid-cols-3">
-          <FeatureCard icon={<ShieldCheck className="h-6 w-6" />} title="End‑to‑end transparency" desc="Publicly auditable provenance and events anchored on blockchain for tamper‑evident traceability." />
-          <FeatureCard icon={<Fingerprint className="h-6 w-6" />} title="Private identity & compliance" desc="DIDs with zero‑knowledge proofs enable selective disclosure and secure compliance verification." />
-          <FeatureCard icon={<MapPin className="h-6 w-6" />} title="Real‑time tracking" desc="GPS ingestion and AI predictions provide accurate ETAs and route anomaly detection." />
-          <FeatureCard icon={<Leaf className="h-6 w-6" />} title="Carbon & ESG" desc="Track emissions per shipment and tokenize credits for offsets aligned with ESG goals." />
-          <FeatureCard icon={<FileCheck2 className="h-6 w-6" />} title="Verifiable credentials" desc="Eliminate document fraud with cryptographically signed, tamper‑proof credentials." />
-          <FeatureCard icon={<Cpu className="h-6 w-6" />} title="Smart contracts" desc="Automate settlements, compliance, and workflows with programmable logic on‑chain." />
+          <FeatureCard icon={<ShieldCheck className="h-6 w-6" />} title="Transparency" desc="On‑chain events." />
+          <FeatureCard icon={<Fingerprint className="h-6 w-6" />} title="Private compliance" desc="ZK + DIDs." />
+          <FeatureCard icon={<MapPin className="h-6 w-6" />} title="Tracking" desc="GPS + AI ETAs." />
+          <FeatureCard icon={<Leaf className="h-6 w-6" />} title="ESG" desc="Emissions + credits." />
+          <FeatureCard icon={<FileCheck2 className="h-6 w-6" />} title="Credentials" desc="Fraud‑proof docs." />
+          <FeatureCard icon={<Cpu className="h-6 w-6" />} title="Smart contracts" desc="Automations." />
         </div>
       </section>
 

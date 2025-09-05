@@ -1,7 +1,9 @@
-import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { LogoMark } from "@/components/branding/LogoMark";
 
 const nav = [
   { href: "#outcomes", label: "Outcomes" },
@@ -18,7 +20,7 @@ export function Header() {
     <header className="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-background/70 bg-background/80 border-b">      
       <div className="container mx-auto flex items-center justify-between h-16">
         <Link to="/" className="inline-flex items-center gap-2 font-extrabold text-xl tracking-tight">
-          <span className="inline-block h-6 w-6 rounded-md bg-gradient-to-br from-emerald-500 to-cyan-500" />
+          <LogoMark className="h-6 w-6" />
           <span>ChainCred</span>
         </Link>
         <nav className="hidden md:flex items-center gap-8 text-sm">
@@ -29,12 +31,10 @@ export function Header() {
           ))}
         </nav>
         <div className="hidden md:flex items-center gap-3">
-          <a href="#contact">
-            <Button variant="outline">Request demo</Button>
-          </a>
-          <a href="#how-it-works">
-            <Button>Get started</Button>
-          </a>
+          <ThemeToggle />
+          <Link to="/signup">
+            <Button variant="glow">Sign up</Button>
+          </Link>
         </div>
         <button aria-label="Open menu" className="md:hidden p-2 rounded-md hover:bg-accent" onClick={() => setOpen((v) => !v)}>
           <Menu className="h-5 w-5" />
@@ -48,13 +48,11 @@ export function Header() {
                 {item.label}
               </a>
             ))}
-            <div className="flex gap-2 pt-2">
-              <a href="#contact" className="flex-1">
-                <Button variant="outline" className="w-full">Request demo</Button>
-              </a>
-              <a href="#how-it-works" className="flex-1">
-                <Button className="w-full">Get started</Button>
-              </a>
+            <div className="flex items-center gap-2 pt-2">
+              <ThemeToggle />
+              <Link to="/signup" className="flex-1">
+                <Button className="w-full" variant="glow">Sign up</Button>
+              </Link>
             </div>
           </div>
         </div>
